@@ -77,3 +77,15 @@ class TestClassify(FileDrivenTesting):
         expected_file = self.get_test_loc('classify/with_package_data.expected.json')
         run_scan_click(['--info', '--classify', '--package', '--json-pp', result_file, test_dir])
         check_json_scan(expected_file, result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES)
+
+
+def test_classify_third_party_documents(tmp_path):
+    legal = {"THIRD-PARTY", "Third_Party.txt", "thirdparty.md", "THIRD-PARTY-NOTICES.rst"}
+    other = {"third-party.js", "third_party_helper.txt", "thirdparty.py"}
+    for name in legal | other:
+        (tmp_path / name).touch()
+    codebase = Codebase(str(tmp_path), resource_attributes=FileClassifier.resource_attributes)
+    for resource in codebase.walk():
+        if resource.is_file:
+            set_classification_flags(resource)
+            assert resource.is_legal == (resource.name in legal), resource.name

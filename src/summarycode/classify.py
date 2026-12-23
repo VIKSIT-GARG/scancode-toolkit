@@ -165,6 +165,16 @@ def check_resource_name_start_and_end(resource, STARTS_ENDS):
     )
 
 
+def is_third_party_document(filename):
+    """Recognize third-party notices without classifying similarly named source files."""
+    stem, _, extension = filename.lower().partition('.')
+    return extension in ('', 'txt', 'md', 'rst', 'html') and clean_underscore_dash(stem) in (
+        'thirdparty',
+        'thirdpartynotice',
+        'thirdpartynotices',
+    )
+
+
 def set_classification_flags(resource,
     _LEGAL=LEGAL_STARTS_ENDS,
     _MANIF=MANIFEST_ENDS,
@@ -175,7 +185,10 @@ def set_classification_flags(resource,
     """
     path = resource.path.lower()
 
-    resource.is_legal = is_legal = check_resource_name_start_and_end(resource, _LEGAL)
+    resource.is_legal = is_legal = (
+        check_resource_name_start_and_end(resource, _LEGAL)
+        or (resource.is_file and is_third_party_document(resource.name))
+    )
     resource.is_readme = is_readme = check_resource_name_start_and_end(resource, _README)
     resource.is_community = check_is_resource_community_file(resource)
     # FIXME: this will never be picked up as this is NOT available in a pre-scan plugin

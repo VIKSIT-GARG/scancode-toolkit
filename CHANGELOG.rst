@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Classify third-party notice documents as legal files with ``--classify``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3814
+
 v33.0.0 - 2026-10-30
 ------------------------
 
