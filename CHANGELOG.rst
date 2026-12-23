@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Join URLs split across quoted gettext PO and POT continuations.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3946
+
 v33.0.0 - 2026-10-30
 ------------------------
 

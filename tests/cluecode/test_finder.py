@@ -797,3 +797,31 @@ class TestSearch(FileBasedTesting):
         expected = [('cannot be run in DOS mode.', 1)]
         result = list(finder.find_pattern(test_file, pattern))
         assert result == expected
+
+
+def test_find_urls_in_gettext_continuations(tmp_path):
+    contents = (
+        'msgstr ""\n'
+        '"Language-Team: English (http://www.transifex.com/django/"\n'
+        '"django/language/"\n'
+        '"en_GB/)\\n"\n'
+        '"Homepage: https://www.djangoproject.com/start/\\n"\n'
+        '"Next header\\n"\n'
+        'msgid "https://www.python.org/downloads/"\n'
+        'msgstr "translation"\n'
+        'msgid "https://www.python.org/"\n'
+        '"about/ and https://www.djangoproject.com/community/"\n'
+        'msgstr ""\n'
+    )
+    catalog = tmp_path / 'messages.po'
+    catalog.write_text(contents)
+    assert list(finder.find_urls(str(catalog))) == [
+        ('http://www.transifex.com/django/django/language/en_GB/', 2),
+        ('https://www.djangoproject.com/start/', 5),
+        ('https://www.python.org/downloads/', 7),
+        ('https://www.python.org/about/', 9),
+        ('https://www.djangoproject.com/community/', 10),
+    ]
+    plain = tmp_path / 'messages.txt'
+    plain.write_text(contents)
+    assert next(finder.find_urls(str(plain))) == ('http://www.transifex.com/django/', 2)

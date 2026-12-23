@@ -47,12 +47,13 @@ Optionally apply filters to pattern matches.
 """
 
 
-def find(location, patterns):
+def find(location, patterns, join_po_urls=False):
     """
     Yield match and matched lines for patterns found in file at location as a
     tuple of (key, found text, text line). `patterns` is a list of tuples (key,
     compiled regex).
 
+    If join_po_urls is True, join URLs split across gettext strings.
     Note: the location can be a list of lines for testing convenience.
     """
     if TRACE:
@@ -60,7 +61,10 @@ def find(location, patterns):
         loc = pformat(location)
         logger_debug('find(location=%(loc)r,\n  patterns=%(patterns)r)' % locals())
 
-    for line_number, line in analysis.numbered_text_lines(location, demarkup=False):
+    lines = analysis.numbered_text_lines(location, demarkup=False)
+    if join_po_urls:
+        lines = join_gettext_urls(lines)
+    for line_number, line in lines:
         for key, pattern in patterns:
             for match in pattern.findall(line):
 
@@ -226,6 +230,38 @@ def urls_regex():
 INVALID_URLS_PATTERN = '((?:' + schemes + ')://([$%*/_])+)'
 
 
+def join_gettext_urls(lines):
+    """Join quoted PO continuations of a URL, keeping its starting line number."""
+    parts = []
+    pattern = urls_regex()
+    for number, line in lines:
+        text = line.strip()
+        if text.startswith('#'):
+            # Translator comments are never continued by quoted strings.
+            text = ''
+        if parts:
+            if text.startswith('"') and text.endswith('"'):
+                # Keep any later URLs on their own physical line.
+                fragment = re.match(r'[^\s"()<>]*', text[1:-1]).group()
+                parts.append(fragment)
+                if len(fragment) == len(text) - 2:
+                    continue
+                line = text = text[1 + len(fragment):]
+            yield start, ''.join(parts)
+            parts = []
+
+        if text.endswith('"') and any(
+            match.end() == len(text) - 1 for match in pattern.finditer(text)
+        ):
+            start = number
+            parts.append(text[:-1])
+        else:
+            yield number, line
+
+    if parts:
+        yield start, ''.join(parts)
+
+
 def find_urls(location, unique=True):
     """
     Yield an iterable of (url, line_number) found in file at ``location``.
@@ -233,7 +269,8 @@ def find_urls(location, unique=True):
     `location` can be a list of strings for testing.
     """
     patterns = [('urls', urls_regex(),)]
-    matches = find(location, patterns)
+    is_po = isinstance(location, str) and location.lower().endswith(('.po', '.pot'))
+    matches = find(location, patterns, join_po_urls=is_po)
     if TRACE:
         matches = list(matches)
         for m in matches:
