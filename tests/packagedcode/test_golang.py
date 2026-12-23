@@ -99,3 +99,23 @@ class TestGolang(PackageTester):
         expected_loc = self.get_test_loc('golang/gosum/sample6/output.expected.json')
         package = golang.GoSumHandler.parse(test_file)
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+
+def test_gomod_indirect_requires(tmp_path):
+    manifest = tmp_path / 'go.mod'
+    manifest.write_text(
+        'module example.org/app\n'
+        'require example.org/one v1.0.0 // indirect\n'
+        'require (\n'
+        '    example.org/two v1.1.0 // indirect; retained for compatibility\n'
+        '    example.org/three v1.2.0 // indirectly mentioned here\n'
+        '    example.org/four v1.3.0\n'
+        ')\n'
+    )
+    package = next(golang.GoModHandler.parse(str(manifest)))
+    assert [(dep.extracted_requirement, dep.is_direct) for dep in package.dependencies] == [
+        ('v1.0.0', False),
+        ('v1.1.0', False),
+        ('v1.2.0', True),
+        ('v1.3.0', True),
+    ]

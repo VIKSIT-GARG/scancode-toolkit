@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Recognize // indirect comments in Go module requirements.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3806
+
 v33.0.0 - 2026-10-30
 ------------------------
 
