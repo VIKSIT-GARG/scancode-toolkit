@@ -584,3 +584,27 @@ def test_get_license_detections_from_declared(declared_license, expected_express
 
 class MockPackage(object):
     pass
+
+
+def test_yarn_resolution_selectors_identify_the_target_package(tmp_path):
+    manifest = tmp_path / "package.json"
+    manifest.write_text(
+        '{"name": "app", "resolutions": {'
+        '"@babel/core/@babel/generator": "7.3.4",'
+        '"parent/child": "1.0.0",'
+        '"@scope/parent/child": "2.0.0",'
+        '"@scope/leaf": "3.0.0",'
+        '"plain": "4.0.0"}}'
+    )
+    package = next(npm.NpmPackageJsonHandler.parse(str(manifest)))
+    resolutions = [
+        (dep.purl, dep.is_direct, dep.extra_data.get("resolution_selector"))
+        for dep in package.dependencies
+    ]
+    assert resolutions == [
+        ("pkg:npm/%40babel/generator", False, "@babel/core/@babel/generator"),
+        ("pkg:npm/child", False, "parent/child"),
+        ("pkg:npm/child", False, "@scope/parent/child"),
+        ("pkg:npm/%40scope/leaf", True, None),
+        ("pkg:npm/plain", True, None),
+    ]

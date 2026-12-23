@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Report the target package and retain the parent selector for nested Yarn
+  ``resolutions`` in ``package.json``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4189
+
 v33.0.0 - 2026-10-30
 ------------------------
 

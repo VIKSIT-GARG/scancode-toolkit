@@ -1839,11 +1839,18 @@ def deps_mapper(deps, package, field_name, is_direct=True):
             deps_by_name[npm_name] = d
 
     for fqname, requirement in deps.items():
-        # Handle cases in ``resolutions`` with ``**``
-        # "resolutions": {
-        #   "**/@typescript-eslint/eslint-plugin": "^4.1.1",
-        if fqname.startswith('**'):
-            fqname = fqname.replace('**', '')
+        resolution_selector = None
+        if field_name == 'resolutions':
+            # A Yarn selector can restrict the target to a particular parent.
+            # Both names can be scoped, e.g. @babel/core/@babel/generator.
+            if fqname.startswith('**/'):
+                fqname = fqname[3:]
+            else:
+                package_name = r'(?:@[^/]+/)?[^@/][^/]*'
+                selector = re.fullmatch(rf'{package_name}/({package_name})', fqname)
+                if selector:
+                    resolution_selector = fqname
+                    fqname = selector.group(1)
         ns, name = split_scoped_package_name(fqname)
         if not name:
             continue
@@ -1871,9 +1878,11 @@ def deps_mapper(deps, package, field_name, is_direct=True):
                 purl=purl,
                 scope=field_name,
                 extracted_requirement=requirement,
-                is_direct=is_direct,
+                is_direct=is_direct and not resolution_selector,
                 **dependency_attributes
             )
+            if resolution_selector:
+                dep.extra_data['resolution_selector'] = resolution_selector
             dependencies.append(dep)
 
     return package
