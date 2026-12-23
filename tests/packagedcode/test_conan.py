@@ -204,3 +204,25 @@ def test_get_dependencies():
     ]
 
     assert conan.get_dependencies(requires) == expected
+
+
+def test_conandata_keeps_alternative_download_urls_per_version(tmp_path):
+    manifest = tmp_path / "conandata.yml"
+    manifest.write_text(
+        'sources:\n'
+        '  "3":\n'
+        '    url: [https://one.org/a, https://two.org/a, https://three.org/a]\n'
+        '  "2":\n'
+        '    url: [https://one.org/b]\n'
+        '  "1":\n'
+        '    url: https://one.org/c\n'
+    )
+    multiple, single, scalar = conan.ConanDataHandler.parse(str(manifest))
+    assert multiple.download_url == "https://one.org/a"
+    assert multiple.extra_data == {
+        "additional_download_urls": ["https://two.org/a", "https://three.org/a"]
+    }
+    assert single.download_url == "https://one.org/b"
+    assert scalar.download_url == "https://one.org/c"
+    assert not single.extra_data
+    assert not scalar.extra_data

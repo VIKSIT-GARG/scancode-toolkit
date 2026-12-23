@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Preserve additional Conan source download URLs in package metadata.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3654
+
 v33.0.0 - 2026-10-30
 ------------------------
 

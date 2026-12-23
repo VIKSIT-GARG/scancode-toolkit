@@ -198,11 +198,14 @@ class ConanDataHandler(models.DatafileHandler):
             if not source_urls:
                 continue
             
+            extra_data = {}
             url = None
             if isinstance(source_urls, str):
                 url = source_urls
             elif isinstance(source_urls, list):
                 url = source_urls[0]
+                if len(source_urls) > 1:
+                    extra_data["additional_download_urls"] = source_urls[1:]
 
             package_data = dict(
                 datasource_id=cls.datasource_id,
@@ -211,6 +214,7 @@ class ConanDataHandler(models.DatafileHandler):
                 namespace=None,
                 version=version,
                 download_url=url,
+                extra_data=extra_data,
                 sha256=sha256,
             )
             yield models.PackageData.from_data(package_data, package_only)

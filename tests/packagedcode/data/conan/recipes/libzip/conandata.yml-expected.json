@@ -35,7 +35,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://github.com/nih-at/libzip/releases/download/v1.10.1/libzip-1.10.1.tar.gz"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -79,7 +83,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://github.com/nih-at/libzip/releases/download/v1.9.2/libzip-1.9.2.tar.gz"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -123,7 +131,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://github.com/nih-at/libzip/releases/download/v1.8.0/libzip-1.8.0.tar.gz"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -167,7 +179,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://github.com/nih-at/libzip/releases/download/v1.7.3/libzip-1.7.3.tar.gz"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,

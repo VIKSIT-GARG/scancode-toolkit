@@ -35,7 +35,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.84.0/boost_1_84_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -79,7 +83,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.83.0/boost_1_83_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -123,7 +131,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.82.0/boost_1_82_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -167,7 +179,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.81.0/boost_1_81_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -211,7 +227,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.80.0/boost_1_80_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -255,7 +275,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.79.0/boost_1_79_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -299,7 +323,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.78.0/boost_1_78_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -343,7 +371,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.77.0/boost_1_77_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -387,7 +419,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.76.0/boost_1_76_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -431,7 +467,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.75.0/boost_1_75_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -475,7 +515,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.74.0/boost_1_74_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -519,7 +563,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.73.0/boost_1_73_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
@@ -563,7 +611,11 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {},
+    "extra_data": {
+      "additional_download_urls": [
+        "https://sourceforge.net/projects/boost/files/boost/1.72.0/boost_1_72_0.tar.bz2"
+      ]
+    },
     "dependencies": [],
     "repository_homepage_url": null,
     "repository_download_url": null,
