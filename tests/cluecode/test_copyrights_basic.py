@@ -540,3 +540,18 @@ class TestCopyrightLinesDetection(FileBasedTesting):
             copyrights.CopyrightDetection('(c) 2007-2008 Cyril Brulebois <kibi@debian.org>', 33, 33),
         ]
         check_full_detections(expected, test_file)
+
+
+def test_author_detection_ignores_type_names_after_indefinite_articles():
+    for line in (
+        '/// All Meters created by a MeterProvider will be processed.',
+        '/// All Tracer instances created by a TracerProvider share state.',
+        '/// Objects created by an EventHandler share state.',
+    ):
+        assert not list(copyrights.detect_copyrights_from_lines([(1, line)]))
+
+
+def test_author_detection_keeps_camel_case_names_in_credits():
+    lines = [(1, 'Created by Alice McDonald')]
+    detections = list(copyrights.detect_copyrights_from_lines(lines))
+    assert [d.author for d in detections] == ['Alice McDonald']

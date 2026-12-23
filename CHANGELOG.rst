@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Reduce false author detections for article-prefixed CamelCase code identifiers.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4736
+
 v33.0.0 - 2026-10-30
 ------------------------
 

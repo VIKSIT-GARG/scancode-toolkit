@@ -3675,6 +3675,10 @@ def refine_author(a):
     """
     if not a:
         return
+    # In prose like "created by a MeterProvider", the article distinguishes
+    # a type name from a credit. Check before stripping author prefixes.
+    if re.fullmatch(r'an? (?:[A-Z][a-z0-9]+){2}', a):
+        return
     # FIXME: we could consider to split comma separated lists such as
     # gthomas, sorin@netappi.com, andrew.lunn@ascom.che.g.
     a = remove_some_extra_words_and_punct(a)
