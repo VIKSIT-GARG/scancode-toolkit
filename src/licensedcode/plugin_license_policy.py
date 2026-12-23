@@ -174,6 +174,6 @@ def load_license_policy(license_policy_location):
         if isinstance(e, click.BadParameter):
             raise e
         else:
-            raise click.BadParameter(f"policy file is not a well formed or readable YAML file: {license_policy_location!r} {e!r}") from e
+            raise click.BadParameter(f"policy file is not a well formed or readable YAML file: {license_policy_location!r} {e}") from e
     return policy
 

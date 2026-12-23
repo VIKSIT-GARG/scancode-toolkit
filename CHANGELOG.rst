@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Avoid including binary file contents in license policy decoding errors.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3594
+
 v33.0.0 - 2026-10-30
 ------------------------
 

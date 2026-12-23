@@ -9,6 +9,7 @@
 
 import os
 
+from click import BadParameter
 import pytest
 
 from commoncode.testcase import FileDrivenTesting
@@ -350,3 +351,15 @@ def test_scan_does_validate_input_and_does_not_fail_on_valid_policy_input():
         retry=False,
     )
 
+
+
+def test_binary_policy_error_omits_file_contents(tmp_path):
+    policy = tmp_path / "binary.yaml"
+    policy.write_bytes(bytes([0x89]) + b"PNG" + b"payload" * 1024)
+    with pytest.raises(BadParameter) as error:
+        load_license_policy(str(policy))
+
+    message = str(error.value)
+    assert str(policy) in message
+    assert "payload" not in message
+    assert "decode" in message
